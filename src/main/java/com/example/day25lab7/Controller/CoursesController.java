@@ -70,4 +70,14 @@ public class CoursesController {
 
         return ResponseEntity.status(400).body(new ApiResponse("Course not founded"));
     }
+
+    @GetMapping("/get/course/{period}")
+    public ResponseEntity<?> getCoursesByPeriod (@PathVariable String period) {
+
+        if (!period.equalsIgnoreCase("short") && !period.equalsIgnoreCase("long")) {
+            return ResponseEntity.status(400).body(new ApiResponse("Enter between long or short"));
+        }
+
+        return ResponseEntity.status(200).body(coursesService.getCoursesByPeriod(period));
+    }
 }

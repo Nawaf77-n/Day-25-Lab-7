@@ -49,5 +49,33 @@ public class CoursesService {
 
         return false;
     }
-    
+
+    //get not started courses
+//    public ArrayList<Courses> getNotStartedCourses (String status)
+
+
+
+    //get short courses (less than or equal 8 weeks)
+
+    public ArrayList<Courses> getCoursesByPeriod (String period) {
+        ArrayList<Courses> shortCourses = new ArrayList<>();
+        ArrayList<Courses> longCourses = new ArrayList<>();
+
+        for (Courses courses1 : courses) {
+            if (period.equalsIgnoreCase("short")) {
+                if (courses1.getPeriod() <= 8) {
+                    shortCourses.add(courses1);
+                    return shortCourses;
+                }
+            }
+            if (period.equalsIgnoreCase("long")) {
+                if (courses1.getPeriod() > 8) {
+                    longCourses.add(courses1);
+                    return longCourses;
+                }
+            }
+        }
+
+        return null;
+    }
 }

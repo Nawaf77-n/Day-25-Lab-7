@@ -46,5 +46,26 @@ public class ClassesService {
         return false;
     }
 
-    public ArrayList<Classes>
+   public ArrayList<Classes> getClassOccupied (String s) {
+
+        ArrayList<Classes> classesOccupied = new ArrayList<>();
+        ArrayList<Classes> classesNotOccupied = new ArrayList<>();
+
+        for (Classes classes1 : classes) {
+            if (s.equalsIgnoreCase("on")) {
+                if (classes1.isOccupied()) {
+                    classesOccupied.add(classes1);
+                    return classesOccupied;
+                }
+            }
+            if (s.equalsIgnoreCase("off")) {
+                if (!classes1.isOccupied()) {
+                    classesNotOccupied.add(classes1);
+                    return classesNotOccupied;
+                }
+            }
+        }
+
+        return null;
+   }
 }

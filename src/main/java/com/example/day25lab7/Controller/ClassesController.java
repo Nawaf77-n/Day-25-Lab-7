@@ -71,5 +71,15 @@ public class ClassesController {
         return ResponseEntity.status(400).body(new ApiResponse("Class not found"));
     }
 
+    @GetMapping("/get/occupied/{status}")
+    public ResponseEntity<?> getClassOccupied (@PathVariable String status) {
+
+        if (!status.equalsIgnoreCase("on") && !status.equalsIgnoreCase("off")) {
+            return ResponseEntity.status(400).body(new ApiResponse("Enter between 'on' or 'off'"));
+        }
+
+        return ResponseEntity.status(200).body(classesService.getClassOccupied(status));
+    }
+
 
 }
